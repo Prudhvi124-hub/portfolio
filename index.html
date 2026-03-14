@@ -19,15 +19,17 @@
             --gradient-1: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
             --glass: rgba(255, 255, 255, 0.1);
             --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Contact Specific Colors */
+            --phone-color: #38bdf8;
+            --whatsapp-color: #25d366;
+            --email-color: #f87171;
+            --location-color: #fbbf24;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
         body { background-color: var(--primary-bg); color: var(--text-main); overflow-x: hidden; }
 
-        /* Admin UI */
-        .admin-controls { display: none !important; }
-        body.is-admin .admin-controls { display: flex !important; }
-        
         nav {
             position: fixed; top: 0; width: 100%; padding: 15px 5%;
             display: flex; justify-content: space-between; align-items: center;
@@ -38,8 +40,7 @@
         .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; text-transform: uppercase; transition: 0.3s; }
         .nav-links a:hover { color: var(--accent-color); }
 
-        /* Hero */
-        .hero { height: 100vh; display: flex; align-items: center; justify-content: space-around; padding: 0 10%; background: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.1), transparent); }
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: space-around; padding: 0 10%; }
         .hero-content h1 { font-size: 3.5rem; font-family: 'Montserrat'; line-height: 1.1; margin-bottom: 10px; }
         .typed { color: var(--accent-color); font-size: 1.5rem; font-weight: 600; }
         
@@ -47,39 +48,55 @@
             width: 320px; height: 320px; background: var(--gradient-1);
             border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
             animation: morph 8s ease-in-out infinite; border: 6px solid var(--glass);
-            overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
         }
         .hero-img img { width: 100%; height: 100%; object-fit: cover; }
         @keyframes morph { 0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; } }
 
-        /* Sections */
         section { padding: 80px 10%; border-bottom: 1px solid rgba(255,255,255,0.05); }
         .section-title { font-size: 2.2rem; text-align: center; margin-bottom: 50px; font-family: 'Montserrat'; color: var(--accent-color); }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
 
-        /* Cards */
-        .card { background: var(--card-bg); border: 1px solid var(--glass); border-radius: 15px; padding: 25px; transition: var(--transition); display: flex; flex-direction: column; position: relative; }
+        .card { background: var(--card-bg); border: 1px solid var(--glass); border-radius: 15px; padding: 25px; transition: var(--transition); display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
         
-        /* Timeline */
         .timeline { border-left: 2px solid var(--accent-color); padding-left: 30px; margin-left: 10px; }
         .timeline-item { position: relative; margin-bottom: 30px; }
         .timeline-item::before { content: ''; position: absolute; left: -41px; top: 5px; width: 20px; height: 20px; background: var(--primary-bg); border: 3px solid var(--accent-color); border-radius: 50%; }
 
-        .btn-small { padding: 6px 14px; font-size: 0.7rem; border-radius: 20px; border: none; cursor: pointer; background: var(--accent-color); color: #000; font-weight: 700; text-decoration: none; }
+        .btn-small { padding: 8px 20px; border-radius: 20px; border: none; cursor: pointer; background: var(--accent-color); color: #000; font-weight: 700; text-decoration: none; display: inline-block;}
 
-        /* Viewer */
         .viewer { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.95); z-index: 9999; display: none; justify-content: center; align-items: center; flex-direction: column; }
         .viewer-content { width: 90%; height: 85%; background: white; border-radius: 10px; overflow: hidden; }
         .viewer-content iframe, .viewer-content img { width: 100%; height: 100%; border: none; object-fit: contain; background: #000; }
-
-        .login-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; display: none; justify-content: center; align-items: center; }
-        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid var(--glass); background: #0f172a; color: white; }
 
         .social-hero { font-size: 1.8rem; display: flex; gap: 25px; margin-top: 30px; }
         .social-hero a { color: var(--text-main); transition: 0.3s; position: relative; }
         .social-hero a:hover { color: var(--accent-color); transform: translateY(-5px); }
         .cv-label { font-size: 0.5rem; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); font-weight: 800; }
+
+        /* Contact Link Styles */
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            transition: 0.3s;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .contact-method:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(10px);
+        }
+        .contact-method i { font-size: 1.4rem; width: 30px; text-align: center; }
+        .contact-method span { font-size: 1rem; color: var(--text-main); font-weight: 500; }
+
+        .c-phone { color: var(--phone-color); }
+        .c-whatsapp { color: var(--whatsapp-color); }
+        .c-email { color: var(--email-color); }
+        .c-location { color: var(--location-color); }
 
         @media (max-width: 900px) { .nav-links { display: none; } .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; } .hero-img { width: 220px; height: 220px; } .hero-content h1 { font-size: 2.8rem; } }
     </style>
@@ -97,7 +114,6 @@
             <li><a href="#achieve">Achievements</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <button class="btn-small admin-controls" onclick="logout()" style="background: #ef4444; color: white;">Logout</button>
     </nav>
 
     <!-- Home Section -->
@@ -109,39 +125,25 @@
                 <a href="https://github.com/Prudhvi124-hub" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/prudhvidaggumati709b19341/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a href="mailto:Prudhvidaggumati124@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="#" id="resBtn" onclick="viewFile('resFile', 'My Professional Resume', event)" title="Resume">
+                <a href="#" onclick="openViewer('assets/resume/resume.pdf', 'Professional Resume', event)" title="Resume">
                     <i class="fas fa-file-pdf"></i>
                     <span class="cv-label">RESUME</span>
                 </a>
             </div>
-            <div class="admin-controls" style="margin-top: 25px;">
-                <label class="btn-small">Attach Resume (PDF) <input type="file" hidden onchange="handleFileUpload(this, 'resFile')"></label>
-            </div>
         </div>
         <div class="hero-img" data-aos="zoom-in">
-            <img id="profileDisplay" src="https://via.placeholder.com/400?text=Upload+Photo" alt="Profile">
-            <div class="admin-controls" style="position: absolute; bottom: 10px; width: 100%; justify-content: center;">
-                <label class="btn-small">Upload Photo <input type="file" hidden onchange="handleFileUpload(this, 'profilePic')"></label>
-            </div>
+            <img src="assets/profile/profile.jpg" alt="Prudhvi Daggumati">
         </div>
     </section>
 
     <!-- About Section -->
     <section id="about">
         <h2 class="section-title">About Me</h2>
-        <div class="card" data-aos="fade-up">
+        <div class="card" data-aos="fade-up" style="cursor: default;">
             <p style="line-height: 1.8; font-size: 1.05rem;">
                 Detail-oriented **Electronics and Communication Engineering** undergraduate with hands-on experience in web development, programming, and database management. 
                 Proficient in Python, JavaScript, SQL, HTML, CSS, and Bootstrap. Demonstrated ability to develop responsive applications, optimize code performance, and collaborate effectively within technical teams.
             </p>
-            <div style="margin-top: 25px; display: flex; flex-wrap: wrap; gap: 10px;">
-                <span class="btn-small" style="background: var(--glass); color: white;">Python</span>
-                <span class="btn-small" style="background: var(--glass); color: white;">JavaScript</span>
-                <span class="btn-small" style="background: var(--glass); color: white;">AWS</span>
-                <span class="btn-small" style="background: var(--glass); color: white;">SQL</span>
-                <span class="btn-small" style="background: var(--glass); color: white;">MATLAB</span>
-                <span class="btn-small" style="background: var(--glass); color: white;">React</span>
-            </div>
         </div>
     </section>
 
@@ -150,19 +152,19 @@
         <h2 class="section-title">Education</h2>
         <div class="timeline" data-aos="fade-left">
             <div class="timeline-item">
-                <h3>Bachelor of Technology (B.Tech) - ECE</h3>
+                <h3 style="color: var(--accent-color);">Bachelor of Technology (B.Tech) - ECE</h3>
                 <p>Mohan Babu University, Tirupati | 2023 – 2026</p>
-                <p style="color: var(--accent-color); font-weight: bold;">CGPA: 7.86</p>
+                <p style="font-weight: bold; margin-top: 5px;">CGPA: 7.86</p>
             </div>
             <div class="timeline-item">
-                <h3>Diploma - ECE</h3>
+                <h3 style="color: var(--accent-color);">Diploma - ECE</h3>
                 <p>Rise Krishna Sai Polytechnic College | 2019 – 2023</p>
-                <p style="color: var(--accent-color); font-weight: bold;">Percentage: 68%</p>
+                <p style="font-weight: bold; margin-top: 5px;">Percentage: 68%</p>
             </div>
             <div class="timeline-item">
-                <h3>Secondary School Certificate (SSC)</h3>
-                <p>Sri Siva Sai E.M High School | 2018– 2019</p>
-                <p style="color: var(--accent-color); font-weight: bold;">CGPA: 8.8</p>
+                <h3 style="color: var(--accent-color);">Secondary School Certificate (SSC)</h3>
+                <p>Sri Siva Sai E.M High School | 2018 – 2019</p>
+                <p style="font-weight: bold; margin-top: 5px;">CGPA: 8.8</p>
             </div>
         </div>
     </section>
@@ -171,29 +173,15 @@
     <section id="projects">
         <h2 class="section-title">Projects</h2>
         <div class="grid">
-            <div class="card" id="p1" data-aos="fade-up">
-                <h4>EEG-Based Emotion Recognition</h4>
-                <p style="font-size: 0.85rem; margin: 15px 0;">ML framework using Wavelet-Assisted Graph Neural Networks (GNN) with attention mechanisms.</p>
-                <div style="margin-top: auto; display: flex; justify-content: space-between;">
-                    <a href="#" id="link-p1" target="_blank" class="btn-small" style="background: white;">View Project</a>
-                    <button class="btn-small admin-controls" onclick="attachLink('p1')">⚙️ Edit Link</button>
-                </div>
+            <div class="card" onclick="window.open('https://github.com/Prudhvi124-hub', '_blank')">
+                <h4 style="color: var(--accent-color);">EEG-Based Emotion Recognition</h4>
+                <p style="font-size: 0.85rem; margin: 15px 0;">ML framework using GNN with attention mechanisms.</p>
+                <span class="btn-small">View GitHub</span>
             </div>
-            <div class="card" id="p2" data-aos="fade-up" data-aos-delay="100">
-                <h4>Food Ordering Website</h4>
-                <p style="font-size: 0.85rem; margin: 15px 0;">Fully responsive website with structured layout, clean UI, and cross-device compatibility.</p>
-                <div style="margin-top: auto; display: flex; justify-content: space-between;">
-                    <a href="#" id="link-p2" target="_blank" class="btn-small" style="background: white;">View Project</a>
-                    <button class="btn-small admin-controls" onclick="attachLink('p2')">⚙️ Edit Link</button>
-                </div>
-            </div>
-            <div class="card" id="p3" data-aos="fade-up" data-aos-delay="200">
-                <h4>Temperature Converter App</h4>
-                <p style="font-size: 0.85rem; margin: 15px 0;">Real-time conversion tool with validation logic and responsive design using JavaScript.</p>
-                <div style="margin-top: auto; display: flex; justify-content: space-between;">
-                    <a href="#" id="link-p3" target="_blank" class="btn-small" style="background: white;">View Project</a>
-                    <button class="btn-small admin-controls" onclick="attachLink('p3')">⚙️ Edit Link</button>
-                </div>
+            <div class="card" onclick="window.open('https://github.com/Prudhvi124-hub', '_blank')">
+                <h4 style="color: var(--accent-color);">Food Ordering Website</h4>
+                <p style="font-size: 0.85rem; margin: 15px 0;">Fully responsive website with clean UI.</p>
+                <span class="btn-small">View GitHub</span>
             </div>
         </div>
     </section>
@@ -210,43 +198,50 @@
         <div class="grid" id="achieveContainer"></div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact Section Fixed & Colored -->
     <section id="contact">
-        <h2 class="section-title">Contact</h2>
+        <h2 class="section-title">Contact Me</h2>
         <div class="grid">
-            <div class="card">
-                <p style="opacity: 0.6; margin-bottom: 5px;">Call or WhatsApp:</p>
-                <a href="tel:+916301206806" style="color:var(--accent-color); text-decoration:none; font-weight: bold; font-size: 1.2rem;"><i class="fas fa-phone"></i> +91 6301206806</a>
-                <a href="https://wa.me/916301206806" target="_blank" style="color:#25d366; text-decoration:none; font-weight: bold; display: block; margin-top: 10px;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+            <!-- Contact Details Card -->
+            <div class="card" style="cursor: default;" data-aos="fade-right">
+                <h4 style="color: var(--accent-color); margin-bottom: 25px; font-family: 'Montserrat';">Get In Touch</h4>
                 
-                <p style="opacity: 0.6; margin-bottom: 5px; margin-top: 20px;">Email Address:</p>
-                <a href="mailto:Prudhvidaggumati124@gmail.com" style="color:#f87171; text-decoration:none; font-weight: bold;"><i class="fas fa-envelope"></i> Prudhvidaggumati124@gmail.com</a>
+                <!-- Phone -->
+                <a href="tel:+916301206806" class="contact-method">
+                    <i class="fas fa-phone c-phone"></i>
+                    <span>+91 6301206806</span>
+                </a>
+                
+                <!-- WhatsApp -->
+                <a href="https://wa.me/916301206806" target="_blank" class="contact-method">
+                    <i class="fab fa-whatsapp c-whatsapp"></i>
+                    <span>WhatsApp Me</span>
+                </a>
+                
+                <!-- Email (Fixed Link) -->
+                <a href="mailto:Prudhvidaggumati124@gmail.com" class="contact-method">
+                    <i class="fas fa-envelope c-email"></i>
+                    <span>Prudhvidaggumati124@gmail.com</span>
+                </a>
+                
+                <!-- Location -->
+                <div class="contact-method">
+                    <i class="fas fa-map-marker-alt c-location"></i>
+                    <span>Tirupati, Andhra Pradesh</span>
+                </div>
             </div>
-            <div class="card" style="padding: 0; overflow: hidden; height: 250px;">
+
+            <!-- Google Map Card -->
+            <div class="card" style="padding: 0; overflow: hidden; height: 320px; cursor: default;" data-aos="fade-left">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124083.56586036737!2d79.31343812850381!3d13.621946006764518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4d4b0f3267f54d%3A0xf11f400033ebba2b!2sTirupati%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1705000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </section>
 
-    <footer style="padding: 30px; text-align: center; opacity: 0.3; border-top: 1px solid var(--glass);">
-        <span onclick="document.getElementById('loginPop').style.display='flex'" style="cursor: pointer; font-size: 0.7rem;">ADMIN ACCESS</span>
-    </footer>
-
     <!-- Universal Viewer Modal -->
     <div id="fileViewer" class="viewer" onclick="this.style.display='none'">
         <div class="viewer-content" id="viewerBox" onclick="event.stopPropagation()"></div>
         <h3 id="viewTitle" style="margin-top: 15px; color: var(--accent-color);"></h3>
-    </div>
-
-    <!-- Login Modal -->
-    <div id="loginPop" class="login-modal">
-        <div class="card" style="width: 300px; text-align: center; background: #1e293b;">
-            <h3 style="color: var(--accent-color); margin-bottom: 15px;">Admin Login</h3>
-            <input type="text" id="user" placeholder="Username">
-            <input type="password" id="pass" placeholder="Password">
-            <button class="btn-small" style="width: 100%; margin-top: 10px;" onclick="login()">Login</button>
-            <p onclick="document.getElementById('loginPop').style.display='none'" style="margin-top: 15px; cursor: pointer; opacity: 0.5;">Close</p>
-        </div>
     </div>
 
     <!-- Scripts -->
@@ -255,106 +250,56 @@
     <script>
         AOS.init({ once: true });
 
-        // Typed.js
         new Typed('.typed', {
-            strings: ["Electronics and Communication Engineer", "Web Developer", "ML Enthusiast", "Problem Solver"],
+            strings: ["Electronics and Communication Engineer", "Web Developer", "ML Enthusiast"],
             typeSpeed: 60, backSpeed: 40, loop: true
         });
 
-        // --- DATABASE LOGIC (IndexedDB) ---
-        const dbName = "PortfolioDB";
-        const openDB = () => new Promise((res, rej) => {
-            const req = indexedDB.open(dbName, 1);
-            req.onupgradeneeded = () => req.result.createObjectStore("Files");
-            req.onsuccess = () => res(req.result);
-        });
-        const saveDB = async (k, v) => (await openDB()).transaction("Files", "readwrite").objectStore("Files").put(v, k);
-        const getDB = async (k) => new Promise(async (res) => {
-            const req = (await openDB()).transaction("Files").objectStore("Files").get(k);
-            req.onsuccess = () => res(req.result);
-        });
-        const delDB = async (k) => (await openDB()).transaction("Files", "readwrite").objectStore("Files").delete(k);
+        // --- DATA MAPPING ---
+        const certificates = [
+            { name: "AWS DevOps Certificate", path: "assets/certificates/aws devops.pdf" },
+            { name: "AWS Data Engineering", path: "assets/certificates/aws.pdf" },
+            { name: "ANSYS Certification", path: "assets/certificates/ansys.pdf" },
+            { name: "Microchip Internship", path: "assets/certificates/microchip.pdf" }
+        ];
 
-        // Resume Data
-        const resumeCerts = ["AWS DevOps Certificate", "Python - HackerRank", "MATLAB Certification", "ANSYS Certification", "AWS Data Engineering", "Microchip Internship"];
-        const resumeAchieve = ["IECOM Conference Abstract 2025", "IECOM Conference Abstract 2026", "Coordinator, ISF - Mohan Babu University", "AGNIRVA Space Internship", "Internship League Hackathon"];
+        const achievements = [
+            { name: "AGNIRVA Space Internship", path: "assets/achievements/agnirva.jpg" },
+            { name: "Internship League Participant", path: "assets/achievements/internship.jpg" }
+        ];
 
-        window.onload = async () => {
-            if(localStorage.getItem('admin') === 'true') document.body.classList.add('is-admin');
-            
-            const pic = await getDB('profilePic'); if(pic) document.getElementById('profileDisplay').src = pic;
-            const res = await getDB('resFile'); if(!res) document.getElementById('resBtn').style.opacity = "0.3";
-
-            renderGrid('certContainer', resumeCerts, 'cert');
-            renderGrid('achieveContainer', resumeAchieve, 'ach');
-            loadProjectLinks();
+        window.onload = () => {
+            renderGrid('certContainer', certificates);
+            renderGrid('achieveContainer', achievements);
         };
 
-        async function renderGrid(containerId, list, keyPrefix) {
+        function renderGrid(containerId, dataList) {
             const container = document.getElementById(containerId);
-            container.innerHTML = '';
-            for (let i = 0; i < list.length; i++) {
-                const name = list[i];
-                const file = await getDB(`${keyPrefix}_${i}`);
+            dataList.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'card';
-                if(file) { card.style.cursor = 'pointer'; card.onclick = () => openViewer(file, name); }
+                card.onclick = (e) => openViewer(item.path, item.name, e);
                 card.innerHTML = `
-                    <i class="fas fa-award" style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 10px;"></i>
-                    <h4 style="font-size: 0.9rem;">${name}</h4>
-                    <p style="font-size: 0.6rem; opacity: 0.5; margin-top: 5px;">${file ? '✅ CERTIFICATE' : '❌ NO PROOF'}</p>
-                    <div class="admin-controls" style="margin-top: 15px; border-top: 1px solid var(--glass); padding-top: 10px; gap: 5px;">
-                        <label class="btn-small" style="background:#4ade80;">Upload <input type="file" hidden onchange="handleFileUpload(this, '${keyPrefix}_${i}')"></label>
-                        <button class="btn-small" style="background:#f87171;" onclick="event.stopPropagation(); deleteFile('${keyPrefix}_${i}')">Clear</button>
-                    </div>
+                    <i class="fas fa-file-alt" style="color: var(--accent-color); font-size: 1.5rem; margin-bottom: 15px;"></i>
+                    <h4 style="font-size: 0.9rem;">${item.name}</h4>
+                    <p style="font-size: 0.6rem; opacity: 0.5; margin-top: 5px;">Click to View</p>
                 `;
                 container.appendChild(card);
-            }
-        }
-
-        function handleFileUpload(input, key) {
-            const file = input.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = async (e) => { await saveDB(key, e.target.result); location.reload(); };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        async function deleteFile(key) { if(confirm("Delete proof?")) { await delDB(key); location.reload(); } }
-
-        async function viewFile(k, t, e) {
-            if(e) e.preventDefault();
-            const data = await getDB(k);
-            if(data) openViewer(data, t); else alert("File not uploaded yet.");
-        }
-
-        function openViewer(data, title) {
-            const box = document.getElementById('viewerBox');
-            document.getElementById('viewTitle').innerText = title;
-            box.innerHTML = data.includes('pdf') ? `<iframe src="${data}"></iframe>` : `<img src="${data}">`;
-            document.getElementById('fileViewer').style.display = 'flex';
-        }
-
-        function loadProjectLinks() {
-            ['p1', 'p2', 'p3'].forEach(id => {
-                const link = localStorage.getItem(`link_${id}`) || '#';
-                document.getElementById(`link-${id}`).href = link;
-                if(link === '#') document.getElementById(`link-${id}`).style.opacity = "0.3";
             });
         }
 
-        function attachLink(id) {
-            const url = prompt("Project Link:", localStorage.getItem(`link_${id}`) || "");
-            if(url !== null) { localStorage.setItem(`link_${id}`, url); loadProjectLinks(); }
+        function openViewer(path, title, e) {
+            if(e) e.preventDefault();
+            const box = document.getElementById('viewerBox');
+            document.getElementById('viewTitle').innerText = title;
+            
+            if(path.toLowerCase().endsWith('.pdf')) {
+                box.innerHTML = `<iframe src="${path}"></iframe>`;
+            } else {
+                box.innerHTML = `<img src="${path}" alt="${title}">`;
+            }
+            document.getElementById('fileViewer').style.display = 'flex';
         }
-
-        function login() {
-            if(document.getElementById('user').value === 'admin' && document.getElementById('pass').value === 'prudhvi2025') {
-                localStorage.setItem('admin', 'true'); location.reload();
-            } else alert("Invalid Credentials");
-        }
-        function logout() { localStorage.removeItem('admin'); location.reload(); }
     </script>
 </body>
 </html>
